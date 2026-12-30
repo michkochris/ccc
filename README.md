@@ -1,23 +1,23 @@
 # ccc — Clean C89 Compiler Collection
 
-**Clean-room GNU GPLv3 Platinum Shield compiler suite and bare-metal rescue toolchain.**  
+**High-grade clean-room GNU GPLv3 Platinum Shield compiler collection and bare-metal rescue toolchain.**  
 Pure ANSI C89 Layer 0 (`arch-utils`) foundation · Optional C++20 FFI optimization tier · Standalone & `arch-utils` subcommands (`ccc_c`, `ccc_cc`, `ccc_gcj`)
 
 ---
 
-## Project Status & Name Reservation
+## Project Overview
 
-This repository establishes the `ccc` (**Clean C89 Compiler Collection**) project namespace, architectural specification, and active development roadmap ahead of the initial source drop.
+`ccc` (**Clean C89 Compiler Collection**) is a clean-room GNU GPLv3 systems compiler suite built directly on top of Omnivault's locked Layer 0 **`arch-utils`** foundation (`libarchutils.a`).
 
-`ccc` is an active, committed high-grade systems engineering and compiler science project—not a parked name. Active implementation is currently focused on hardening the underlying **`omnivault`** ecosystem and its locked Layer 0 **`arch-utils`** foundation (pure ANSI C89 lexer, expression evaluator, arena allocator, zero-copy slices, security confinement, and `utility_psychic` rescue diagnostics) that `ccc` builds directly upon.
+Development is actively underway on lexing and parsing **`.c` (`ccc_c`)**, **`.cc` (`ccc_cc`)**, and **`.java` (`ccc_gcj`)** source files directly atop `arch-utils`'s strict ANSI C89 `utility_lexer`, `utility_expr`, `utility_slice`, `utility_arena`, `utility_hashtable`, `utility_state`, and `utility_security` engines—exercising Layer 0 under real compiler workloads while building toward a self-hosted, zero-dependency toolchain.
 
-`ccc` continues a direct lineage of clean-room C89 systems software already built and maintained by the author:
+`ccc` is part of a unified lineage of clean-room C89 systems software built and maintained by the author:
 
 * **`busybox_apt`** (C89, GPLv2) — Native BusyBox APT package manager applet.
 * **`busybox_pacman`** (C89, GPLv2) — Native BusyBox Pacman package manager applet.
 * **`runepkg`** (C89 / C++20 FFI, GPLv3) — Bare-metal Debian-ecosystem tooling and rescue package manager.
 * **`util_dvf`** (C89, GPLv3) — Clean-room RPM/Fedora package tooling.
-* **`pacfiend`** (C89 / C++20 FFI, GPLv3) — Clean-room Arch Linux package manager and root-capable package builder.
+* **`pacfiend`** (C89 / C++20 FFI, GPLv3) — Clean-room Arch Linux package manager and root-capable `crackpkg` package builder.
 * **`echelon`** (C89 / C++20, GPLv3) — Sovereign `/init` PID 1 supervisor with DAG scheduling and fault-tolerant A/B shared-memory recovery.
 * **`arch-utils`** & **`omnivault`** (C89 / C++20 FFI, GPLv3) — Zero-dependency Layer 0 systems foundation and unified multi-call userland.
 
@@ -29,8 +29,8 @@ Modern compiler toolchains are massive, fragile to bootstrap, and tightly couple
 
 1. **GPLv3 Platinum Shield:** Written 100% clean-room from first principles under the GNU General Public License v3—zero proprietary blobs, zero external library bloat, and full source freedom against lock-in (Tivoization).
 2. **Built Directly on Layer 0 `arch-utils`:** Rather than duplicating lexers, arenas, hash tables, or security guards, `ccc` links `libarchutils.a` directly and exposes its compiler frontends as first-class `arch-utils` subcommands (`ccc_c`, `ccc_cc`, `ccc_gcj`).
-3. **Compiler-Assisted Linux System Rescue (`utility_psychic` Synergy):** Combining a self-hosted, zero-dependency compiler with `arch-utils` (`utility_psychic` / `doctor`, ELF/SONAME auditing, and tri-distro package primitives) unlocks a new class of rescue tooling—capable of diagnosing, patching, recompiling, and repairing broken Linux userlands, linkers, and critical binaries right from a bare-metal recovery environment.
-4. **Resurrecting Ahead-of-Time Native Java (`ccc_gcj`):** Alongside clean C and C++, `ccc` plans to resurrect the spirit of the classic GNU Compiler for Java (`gcj`) as `ccc_gcj`, bringing ahead-of-time native compilation of Java back into a transparent, self-contained systems compiler collection.
+3. **Compiler-Assisted Linux System Rescue (`utility_psychic` Synergy):** Combining a self-hosted, zero-dependency compiler with `arch-utils` (`utility_psychic` / `doctor`, ELF/SONAME auditing, and tri-distro package primitives) enables rescue tooling capable of diagnosing, patching, recompiling, and repairing broken Linux userlands, linkers, and critical binaries right from a bare-metal recovery environment.
+4. **Resurrecting Ahead-of-Time Native Java (`ccc_gcj`):** Alongside clean C and C++, `ccc` resurrects the spirit of the classic GNU Compiler for Java (`gcj`) as `ccc_gcj`, bringing ahead-of-time native compilation of Java back into a transparent, self-contained systems compiler collection.
 
 ---
 
@@ -61,6 +61,21 @@ Following the exact engineering standard of `omnivault` and `arch-utils`:
 
 ---
 
+## Quick Build & Verification
+
+```bash
+cd ccc
+make clean-all
+make all            # Builds libarchutils.a, libarchutils.so, arch-utils (+ ccc driver)
+make audit-layer0   # Verifies zero external libs & zero extern global leaks
+make test-lexer     # Runs Layer 0 utility_lexer verification suite (356 checks)
+make test-expr      # Runs Layer 0 utility_expr verification suite (938 checks)
+make test-layer0    # Runs Layer 0 core test suite (29 tests)
+make STATIC=1 all   # Static musl bare-metal build
+```
+
+---
+
 ## Optimization & Build Pipeline
 
 `ccc` adheres to the same dual-toolchain verification and aggressive optimization pipeline used across `omnivault`:
@@ -68,22 +83,22 @@ Following the exact engineering standard of `omnivault` and `arch-utils`:
 * **Dual-Toolchain Verification:** Clean builds required under both `gcc` / `musl-gcc` (strict pedantic C89, static linking) and `clang` / `clang++` (`lld`).
 * **Link-Time & Interprocedural Optimization:** Cross-language GCC LTO + IPA-PTA and Clang ThinLTO across the C89 / C++20 `extern "C"` boundary.
 * **Codegen Hardening & Tuning:** `-fno-exceptions`, `-fno-rtti`, `-fno-semantic-interposition`, `-ffunction-sections`, `-fdata-sections`, and `-fvectorize`.
-* **Profile-Guided & Post-Link Passes:** Planned PGO (Profile-Guided Optimization) and LLVM BOLT passes once the core compiler benchmark and self-hosting corpus is frozen.
+* **Profile-Guided & Post-Link Passes:** PGO (Profile-Guided Optimization) and LLVM BOLT passes aligned with the `omnivault` master pipeline.
 
 ---
 
 ## Development Roadmap
 
-* **Phase 1 — Locked Layer 0 Floor & Preprocessor Rehearsal**
-  * Complete ongoing hardening of `arch-utils` Layer 0 (`utility_lexer`, `utility_expr`, `utility_arena`, `utility_slice`, `utility_psychic`, `utility_config`) inside `omnivault`.
-  * Validate pushback buffers, macro expansion, and nested quoting via the Layer 0 warm-up ladder (`omni-m4`).
-* **Phase 2 — `ccc_c` (Clean ANSI C89 Compiler) & `ccc-archgate`**
-  * Implement `ccc_pp` (C89 preprocessor), `ccc_parse` (recursive-descent C89 parser), `ccc_ir` (3-address IR), and `ccc_codegen` (x86_64 SysV ABI `.s` and direct ELF64 `.o` emission, extensible to `aarch64` and `riscv64`).
-  * Wire `ccc_c` as a first-class `arch-utils` subcommand alongside `ccc-archgate`.
+* **Phase 1 — Layer 0 Foundation & Multi-Language Lexing/Parsing (Active)**
+  * Lexing and parsing `.c` (`ccc_c`), `.cc` (`ccc_cc`), and `.java` (`ccc_gcj`) source files directly atop Layer 0 `utility_lexer`, `utility_expr`, `utility_slice`, and `utility_arena`.
+  * Preprocessor (`ccc_pp`) with Blue-paint hide-sets, `#if` constant evaluation, and `#include` path confinement.
+* **Phase 2 — `ccc_c` IR, ELF64 Codegen & `ccc-archgate`**
+  * Flat 3-address SSA-friendly IR (`ccc_ir`) and direct `x86_64` SysV ABI `.s` / ELF64 `.o` emission (`ccc_codegen`), extensible to `aarch64` and `riscv64`.
+  * Wire `ccc_c` and `ccc-archgate` as first-class `arch-utils` subcommands.
 * **Phase 3 — `ccc_cc` (C++ Frontend & FFI Optimizer Tier)**
-  * Implement the `ccc_cc` frontend with strict C89 <-> C++ FFI ABI verification and high-level optimization passes.
+  * Expand `ccc_cc` with strict C89 <-> C++ FFI ABI verification and high-level optimization passes.
 * **Phase 4 — `ccc_gcj` (GNU Java AOT Resurrection)**
-  * Implement the `ccc_gcj` ahead-of-time Java frontend targeting the shared `ccc_ir` and native ELF64 backend.
+  * Lower `ccc_gcj` Java ASTs into the shared `ccc_ir` and native ELF64 backend.
 * **Phase 5 — Self-Hosting, Rescue Integration & PGO/BOLT**
   * Integrate `ccc` with `utility_psychic` (`doctor`) for compiler-assisted bare-metal Linux system repair.
   * Achieve clean self-hosting builds of `arch-utils` and `ccc` under static `musl` QEMU rescue verification, followed by LTO, PGO, and BOLT tuning.
