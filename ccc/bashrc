@@ -1,0 +1,32 @@
+# ==============================================================================
+# ccc — Shell PATH & Compiler Frontend Autocomplete Helper
+# ==============================================================================
+# Usage (current shell):   source ./bashrc
+# Usage (permanent):       echo "source $(pwd)/bashrc" >> ~/.bashrc
+# ==============================================================================
+
+_ccc_repo_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd)"
+_ccc_bin_dir="${_ccc_repo_dir}/_install/bin"
+
+if [ -d "${_ccc_bin_dir}" ]; then
+    case ":${PATH}:" in
+        *":${_ccc_bin_dir}:"*) ;;
+        *) export PATH="${_ccc_bin_dir}:${PATH}" ;;
+    esac
+fi
+
+_ccc_complete() {
+    local cur opts
+    cur="${COMP_WORDS[COMP_CWORD]}"
+    opts="--lex --parse --emit-c --version -v --help -h"
+    if [[ "${cur}" == -* ]]; then
+        COMPREPLY=( $(compgen -W "${opts}" -- "${cur}") )
+        return 0
+    fi
+    COMPREPLY=( $(compgen -f -- "${cur}") )
+}
+
+complete -o filenames -F _ccc_complete \
+    ccc_c ccc_cc ccc_java ccc_fortran ccc_go ccc_rust ccc_zig ccc_ada ccc_cobol ccc_xs
+
+unset _ccc_repo_dir _ccc_bin_dir
