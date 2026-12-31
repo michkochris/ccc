@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 600" width="780" height="600" role="img" aria-label="CCC Terminal Help Output">
+  <defs>
+    <linearGradient id="termBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0d1117" />
+      <stop offset="100%" stop-color="#0a0e14" />
+    </linearGradient>
+    <style>
+      .t { font-family: 'JetBrains Mono', 'Fira Code', 'DejaVu Sans Mono', 'Consolas', monospace; font-size: 13.5px; }
+      .c { fill: #00e5ff; font-weight: 700; }
+      .c2 { fill: #22d3ee; font-weight: 700; }
+      .w { fill: #ffffff; font-weight: 700; }
+      .t1 { fill: #f0f6fc; }
+      .dim { fill: #6e7f91; }
+    </style>
+  </defs>
+
+  
+  <rect x="1" y="1" width="778" height="598" rx="10" fill="url(#termBg)" stroke="#1e3a4c" stroke-width="1.5" />
+
+  
+  <path d="M11,1 L769,1 Q779,1 779,11 L779,34 L1,34 L1,11 Q1,1 11,1 Z" fill="#131a24" />
+  <line x1="1" y1="34" x2="779" y2="34" stroke="#1e3a4c" stroke-width="1" />
+  <circle cx="22" cy="18" r="5" fill="#1e3a4c" />
+  <circle cx="40" cy="18" r="5" fill="#22d3ee" opacity="0.6" />
+  <circle cx="58" cy="18" r="5" fill="#ffffff" opacity="0.85" />
+  <text x="390" y="22" text-anchor="middle" fill="#8fb3c4" font-family="&#39;JetBrains Mono&#39;, &#39;DejaVu Sans Mono&#39;, &#39;Consolas&#39;, monospace" font-size="12" font-weight="700">ccc_v1.0.0 — Clean C89 Compiler Collection</text>
+
+  
+  <text x="24" y="62" class="t" xml:space="preserve"><tspan class="dim">[ </tspan><tspan class="c2">zenith ~/ccc/ccc</tspan><tspan class="dim"> ]$ </tspan><tspan class="w">./_install/bin/ccc</tspan></text>
+
+  
+  <text x="24" y="88" class="t" xml:space="preserve"><tspan class="w">       /        /        /</tspan></text>
+  <text x="24" y="106" class="t" xml:space="preserve"><tspan class="c"> ____</tspan><tspan class="w">//</tspan><tspan class="c">_  ____</tspan><tspan class="w">//</tspan><tspan class="c">_  ____</tspan><tspan class="w">//</tspan><tspan class="c">_     </tspan><tspan class="c2">[</tspan><tspan class="w"> __ optimizations __ </tspan><tspan class="c2">]</tspan></text>
+  <text x="24" y="124" class="t" xml:space="preserve"><tspan class="c">/ __</tspan><tspan class="w">/</tspan><tspan class="c"> __|/ __</tspan><tspan class="w">/</tspan><tspan class="c"> __|/ __</tspan><tspan class="w">/</tspan><tspan class="c"> __|    </tspan><tspan class="c2">[ GCC:    </tspan><tspan class="t1">-O3 LTO PTA </tspan><tspan class="c2">]</tspan></text>
+  <text x="24" y="142" class="t" xml:space="preserve"><tspan class="c">| |</tspan><tspan class="w">/__/</tspan><tspan class="c">  | |</tspan><tspan class="w">/__/</tspan><tspan class="c">  | |</tspan><tspan class="w">/__/</tspan><tspan class="c">      </tspan><tspan class="c2">[ Clang:  </tspan><tspan class="t1">ThinLTO lld </tspan><tspan class="c2">]</tspan></text>
+  <text x="24" y="160" class="t" xml:space="preserve"><tspan class="c">| | </tspan><tspan class="w">//</tspan><tspan class="c">__ | | </tspan><tspan class="w">//</tspan><tspan class="c">__ | | </tspan><tspan class="w">//</tspan><tspan class="c">__     </tspan><tspan class="c2">[  </tspan><tspan class="t1">PGO / BOLT / musl  </tspan><tspan class="c2">]</tspan></text>
+  <text x="24" y="178" class="t" xml:space="preserve"><tspan class="c">\__</tspan><tspan class="w">//</tspan><tspan class="c">___|\__</tspan><tspan class="w">//</tspan><tspan class="c">___|\__</tspan><tspan class="w">//</tspan><tspan class="c">___|    </tspan><tspan class="c2">[ </tspan><tspan class="w">Zero External Libs  </tspan><tspan class="c2">]</tspan></text>
+  <text x="24" y="196" class="t" xml:space="preserve"><tspan class="w">  /        /        /</tspan></text>
+  <text x="24" y="216" class="t" xml:space="preserve"><tspan class="c2">[ </tspan><tspan class="w">ccc_v1.0.0</tspan><tspan class="dim"> | </tspan><tspan class="t1">Clean C89 Compiler Collection</tspan><tspan class="dim"> | </tspan><tspan class="c2">GPLv3</tspan><tspan class="c2"> ]</tspan></text>
+
+  
+  <text x="24" y="248" class="t c2" xml:space="preserve">Usage:</text>
+  <text x="24" y="268" class="t" xml:space="preserve"><tspan class="c">  ccc</tspan><tspan class="t1"> &lt;frontend&gt; [--parse|--lex|--emit-c|--eval &lt;expr&gt;] [--stats] &lt;file&gt;</tspan></text>
+
+  
+  <text x="24" y="300" class="t c2" xml:space="preserve">Frontends:</text>
+  <text x="24" y="320" class="t" xml:space="preserve"><tspan class="c">  ccc_c        </tspan><tspan class="t1">Clean ANSI C89/C frontend</tspan></text>
+  <text x="24" y="339" class="t" xml:space="preserve"><tspan class="c">  ccc_cc       </tspan><tspan class="t1">C++20 / C89 FFI frontend</tspan></text>
+  <text x="24" y="358" class="t" xml:space="preserve"><tspan class="c">  ccc_java     </tspan><tspan class="t1">Java AOT / GNU Java frontend (alias: ccc_gcj)</tspan></text>
+  <text x="24" y="377" class="t" xml:space="preserve"><tspan class="c">  ccc_fortran  </tspan><tspan class="t1">Fortran 90+ scientific frontend</tspan></text>
+  <text x="24" y="396" class="t" xml:space="preserve"><tspan class="c">  ccc_go       </tspan><tspan class="t1">Go systems &amp; concurrency frontend</tspan></text>
+  <text x="24" y="415" class="t" xml:space="preserve"><tspan class="c">  ccc_rust     </tspan><tspan class="t1">Rust systems &amp; C89 FFI frontend</tspan></text>
+  <text x="24" y="434" class="t" xml:space="preserve"><tspan class="c">  ccc_zig      </tspan><tspan class="t1">Zig bare-metal C-interop frontend</tspan></text>
+  <text x="24" y="453" class="t" xml:space="preserve"><tspan class="c">  ccc_ada      </tspan><tspan class="t1">Ada / GNAT high-reliability frontend</tspan></text>
+  <text x="24" y="472" class="t" xml:space="preserve"><tspan class="c">  ccc_cobol    </tspan><tspan class="t1">COBOL divisions &amp; procedures frontend</tspan></text>
+  <text x="24" y="491" class="t" xml:space="preserve"><tspan class="c">  ccc_xs       </tspan><tspan class="t1">Perl XS parser &amp; perlz Tier 3 C89 binding generator</tspan></text>
+
+  
+  <text x="24" y="523" class="t c2" xml:space="preserve">Options:</text>
+  <text x="24" y="543" class="t" xml:space="preserve"><tspan class="c">  -v, --version  </tspan><tspan class="t1">Print CCC version banner</tspan></text>
+  <text x="24" y="562" class="t" xml:space="preserve"><tspan class="c">  -h, --help     </tspan><tspan class="t1">Show this help message</tspan></text>
+</svg>

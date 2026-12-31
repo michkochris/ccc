@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="32" height="32" role="img" aria-label="CCC Cube Icon">
+  <defs>
+    <linearGradient id="topFace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#163a4f" />
+      <stop offset="100%" stop-color="#0d2332" />
+    </linearGradient>
+    <linearGradient id="leftFace" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0e202e" />
+      <stop offset="100%" stop-color="#08131c" />
+    </linearGradient>
+    <linearGradient id="rightFace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a1824" />
+      <stop offset="100%" stop-color="#050c12" />
+    </linearGradient>
+    <linearGradient id="cyanEdge" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#67f5ff" />
+      <stop offset="100%" stop-color="#00bcd4" />
+    </linearGradient>
+  </defs>
+
+  
+  <polygon points="32,6 54.5,19 32,32 9.5,19" fill="url(#topFace)" />
+  <polygon points="9.5,19 32,32 32,58 9.5,45" fill="url(#leftFace)" />
+  <polygon points="32,32 54.5,19 54.5,45 32,58" fill="url(#rightFace)" />
+
+  
+  <path d="M9.5,19 L32,32 L54.5,19 M32,32 L32,58" fill="none" stroke="#1b5e75" stroke-width="1.6" stroke-linejoin="round" />
+
+  
+  <polygon points="32,6 54.5,19 54.5,45 32,58 9.5,45 9.5,19" fill="none" stroke="url(#cyanEdge)" stroke-width="2.4" stroke-linejoin="round" />
+
+  
+  <path d="M38,10 L24,33 L33,33 L26,54 L41,29 L32,29 Z" fill="#08131c" stroke="#08131c" stroke-width="3.6" stroke-linejoin="miter" />
+  <path d="M38,10 L24,33 L33,33 L26,54 L41,29 L32,29 Z" fill="#ffffff" />
+</svg>
